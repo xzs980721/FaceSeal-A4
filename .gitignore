@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.npz
+!weights/*.npz
+*.jpg
+*.png
+*.pth
+*.safetensors
