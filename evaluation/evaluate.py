@@ -2,7 +2,7 @@
 
 import argparse
 import numpy as np
-from verifier import load_npz
+from faceseal.verifier import load_npz
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

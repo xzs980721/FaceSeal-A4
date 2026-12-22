@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img" aria-labelledby="title">
+<title id="title">Publication and blind appearance verification</title>
+<rect width="1120" height="440" rx="18" fill="#f5f8fb"/>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#4a657d"/></marker></defs>
+<text x="30" y="35" text-anchor="start" font-size="18" fill="#086b60" font-weight="700" font-family="Arial, sans-serif">01    PUBLISH</text>
+<text x="1086" y="35" text-anchor="end" font-size="21" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">FaceSeal-A4</text>
+<rect x="30" y="56" width="194" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="127.0" y="86" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Aligned portrait</text>
+<text x="127.0" y="110" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">256 × 256 RGB</text>
+<rect x="265" y="56" width="248" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="389.0" y="86" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Regional encoding</text>
+<text x="389.0" y="110" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Eyes + brows, nose, mouth</text>
+<rect x="554" y="56" width="226" height="72" rx="10" stroke="#087468" fill="#dbf3ed" stroke-width="1.6"/>
+<text x="667.0" y="86" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Gray quantization</text>
+<text x="667.0" y="110" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">3 × 80 bits + 16 bits</text>
+<rect x="823" y="56" width="265" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="955.5" y="86" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Marked portrait</text>
+<text x="955.5" y="110" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Video Seal · strength 0.20</text>
+<path d="M224 92 h38" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M513 92 h38" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M780 92 h38" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="30" y="180" text-anchor="start" font-size="18" fill="#086b60" font-weight="700" font-family="Arial, sans-serif">02    VERIFY</text>
+<text x="1087" y="180" text-anchor="end" font-size="17" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">The recipient needs only the shared copy and the release format.</text>
+<rect x="30" y="261" width="165" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="112.5" y="291" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Shared copy</text>
+<text x="112.5" y="315" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Blind input</text>
+<rect x="232" y="208" width="206" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="335.0" y="238" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Decode packet</text>
+<text x="335.0" y="262" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Historical intervals</text>
+<rect x="232" y="314" width="206" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="335.0" y="344" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Read appearance</text>
+<text x="335.0" y="368" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Current coordinates</text>
+<path d="M195 297 H211 V244 H230" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M211 297 V350 H230" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M438 244 H455 V282 H477" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M438 350 H455 V312 H477" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="479" y="261" width="154" height="72" rx="10" stroke="#087468" fill="#dbf3ed" stroke-width="1.6"/>
+<text x="556.0" y="291" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">CELL</text>
+<text x="556.0" y="315" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Interval error</text>
+<path d="M633 297 H666" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="668" y="261" width="184" height="72" rx="10" stroke="#aac0d0" fill="#fff" stroke-width="1.6"/>
+<text x="760.0" y="291" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Two heads</text>
+<text x="760.0" y="315" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Primary + proposal</text>
+<path d="M852 297 H882" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="884" y="261" width="205" height="72" rx="10" stroke="#087468" fill="#dbf3ed" stroke-width="1.6"/>
+<text x="986.5" y="291" text-anchor="middle" font-size="19" fill="#122d43" font-weight="700" font-family="Arial, sans-serif">Set verification</text>
+<text x="986.5" y="315" text-anchor="middle" font-size="16" fill="#37536a" font-weight="400" font-family="Arial, sans-serif">Joint + conditional</text>
+<path d="M556 333 V369 H986 V335" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="768" y="361" text-anchor="middle" font-size="16" fill="#122d43" font-weight="400" font-family="Arial, sans-serif">Signed residuals</text>
+<path d="M438 223 H486" stroke="#4a657d" fill="none" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="497" y="229" text-anchor="start" font-size="17" fill="#954609" font-weight="700" font-family="Arial, sans-serif">Abstain on weak decoding or a failed checksum when present</text>
+<text x="560" y="421" text-anchor="middle" font-size="18" fill="#086b60" font-weight="700" font-family="Arial, sans-serif">Accepted output    /    Image alarm and a set of changed regions</text>
+</svg>

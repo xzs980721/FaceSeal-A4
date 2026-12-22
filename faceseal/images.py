@@ -122,7 +122,7 @@ class SDVAEMultiscaleExtractor:
         return outputs
 
 
-from verifier import np, project_raw, WEIGHTS, release, verify
+from faceseal.verifier import np, project_raw, WEIGHTS, release, verify
 import torch.nn.functional as F
 
 BOXES = [

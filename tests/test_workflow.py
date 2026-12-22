@@ -3,8 +3,8 @@
 import unittest, tempfile, json
 from pathlib import Path
 import numpy as np
-from report import compare, tables
-from verifier import release
+from evaluation.report import compare, tables
+from faceseal.verifier import release
 
 
 class Mock:
@@ -44,10 +44,10 @@ class Workflow(unittest.TestCase):
         except ImportError:
             self.skipTest("install requirements-full.txt")
         from PIL import Image
-        from build_cache import build, REGIONS
-        from benchmark import Spatial, readout
-        from ablate import split, fit_arm, MODES
-        from train import synth_multi_for_subset, train_coedit_net
+        from tools.build_cache import build, REGIONS
+        from evaluation.benchmark import Spatial, readout
+        from evaluation.ablate import split, fit_arm, MODES
+        from training.train import synth_multi_for_subset, train_coedit_net
 
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

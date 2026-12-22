@@ -10,8 +10,8 @@ Use numeric NPZ arrays without pickle. The original private caches are required 
 * Run from the repository root. Use a new output directory each time. The projection stage needs several GiB of RAM.
 
 ~~~sh
-python train_projection.py data/raw data/fit.npz runs/projection
-python train.py data/fit.npz data/CAL.npz runs/heads --all
+python -m training.train_projection data/raw data/fit.npz runs/projection
+python -m training.train data/fit.npz data/CAL.npz runs/heads --all
 ~~~
 
 The second command fits H32 proposal thresholds on out-of-fold single edits and trains both heads for seeds 20261119–23. Without --all it trains only the canonical seed.
@@ -21,8 +21,8 @@ The second command fits H32 proposal thresholds on out-of-fold single edits and 
 Supply unmasked.npy (3,386 × 192) for unmasked single edits in FIT edit order. The signed cache also uses seven matched benign transforms per identity. Fit all five head seeds first.
 
 ~~~sh
-python prepare_signed.py data/fit.npz data/unmasked.npy runs/signed.npz
-python train_joint.py runs/signed.npz runs/heads
+python -m training.prepare_signed data/fit.npz data/unmasked.npy runs/signed.npz
+python -m training.train_joint runs/signed.npz runs/heads
 ~~~
 
 The joint fit estimates Gaussian statistics, set cutoffs and the weak-addition filter. Independent alarm recovery is active. Optional geometric alignment is excluded.
@@ -30,16 +30,16 @@ The joint fit estimates Gaussian statistics, set cutoffs and the weak-addition f
 ## Paper metrics
 
 ~~~sh
-python reproduce.py data --all
+python -m evaluation.reproduce data --all
 ~~~
 
-This command always evaluates the released weights. To compare retrained weights use python compare_weights.py runs/heads. All percentages are on the 0–100 scale. Input archives must use these filenames.
+This command always evaluates the released weights. To compare retrained weights use python -m training.compare_weights runs/heads. All percentages are on the 0–100 scale. Input archives must use these filenames.
 
 * single.npz has codes, logits, packet (true 256-bit payload), boolean target and benign, optional boolean approved. Include 284 controlled single edits, 288 untouched and 2,016 benign queries. The exact-packet branch bypasses channel errors. Image AUC uses the maximum primary score and half credit for ties.
 * Optional wan.npz has codes, logits and target for 200 approved direct edits. Extra counts images with an off-target alarm.
 * Optional switch.npz has 48 targets and 96 alternating historical/self pairs of codes and logits. The four-way check crosses both sets of features and decoded references.
 * Optional multi.npz has codes, logits and target for 187 × 15 queries, one of every nonempty target subset per identity plus eight negative controls. Dual and triple require exact set equality. Recall uses all 1,683 target occurrences. Coverage and end-to-end accuracy use 748 multi-edit queries and the checksum format.
 
-These commands reproduce model-side metrics from caches. They do not regenerate edits, retrain competing systems or reproduce all supplementary ablations. Expected per-seed results are in results.json.
+These commands reproduce model-side metrics from caches. They do not regenerate edits, retrain competing systems or reproduce all supplementary ablations. Expected per-seed results are in results/results.json.
 
 Optional rob*.npz files contain codes, logits and target for 32 edits per region and 96 matched negatives with CRC. File prefixes rob20, rob35 and rob50 denote release strengths 0.20, 0.35 and 0.50. BA4 averages the four groups before rejection. End-to-end BA4 counts abstentions as errors. Optional local_*.npz files contain 284 negative queries each for clear-rate measurement. primary_only reports frozen primary single-edit attribution before proposal expansion.

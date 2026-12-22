@@ -2,7 +2,7 @@
 
 import argparse
 import numpy as np
-from verifier import load_npz, coord, packet_from_logits, verify
+from faceseal.verifier import load_npz, coord, packet_from_logits, verify
 
 
 def select(candidates, logits):

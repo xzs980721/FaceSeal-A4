@@ -3,8 +3,8 @@
 import argparse
 from pathlib import Path
 import numpy as np
-from train import train_comparator, cfg, ops
-from verifier import (
+from training.train import train_comparator, cfg, ops
+from faceseal.verifier import (
     load_npz,
     book,
     latent,

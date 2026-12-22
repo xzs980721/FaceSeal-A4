@@ -1,0 +1,30 @@
+name: CPU checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install CPU test dependencies
+        run: |
+          python -m pip install -r requirements.txt pillow
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - name: Check parameters, tests and example
+        run: |
+          sha256sum -c SHA256SUMS
+          python -m unittest discover -s tests -v
+          python -m examples.demo
+          python -m evaluation.report tables results/results.json runs/tables

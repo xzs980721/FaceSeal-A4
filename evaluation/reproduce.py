@@ -3,7 +3,7 @@
 import argparse, json
 from pathlib import Path
 import numpy as np
-import verifier as v
+import faceseal.verifier as v
 
 
 def predict(data, seed, packet=None):

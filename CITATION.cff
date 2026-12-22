@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite this software and record the exact Git commit used in your experiment."
+type: software
+title: "FaceSeal-A4 — Self-contained facial appearance verification"
+authors:
+  - name: "FaceSeal-A4 contributors"
+repository-code: "https://github.com/xzs980721/FaceSeal-A4"
+license: Apache-2.0
+keywords:
+  - image watermarking
+  - facial manipulation
+  - multimedia forensics

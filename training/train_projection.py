@@ -1,6 +1,6 @@
 import argparse
 from pathlib import Path
-from train import np, torch, F, sample_weights, load_npz
+from training.train import np, torch, F, sample_weights, load_npz
 
 SEED = 20261119
 CONFIG = {

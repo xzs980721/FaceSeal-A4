@@ -112,7 +112,7 @@ def project_raw(raw_features, models_dir):
     return finite_codes(np.concatenate(result, 1))
 
 
-WEIGHTS = Path(__file__).resolve().parent / "weights"
+WEIGHTS = Path(__file__).resolve().parents[1] / "weights"
 book = load_npz(WEIGHTS / "book.npz")
 
 

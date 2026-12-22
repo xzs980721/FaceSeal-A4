@@ -1,7 +1,7 @@
 """Build signed FIT residuals for the conditional and joint Gaussian models."""
 
 import argparse
-from verifier import coord, load_npz, packet_from_logits, np
+from faceseal.verifier import coord, load_npz, packet_from_logits, np
 
 
 def prepare(d, unmasked):

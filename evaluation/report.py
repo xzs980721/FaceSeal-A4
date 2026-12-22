@@ -3,7 +3,7 @@
 import argparse, csv, json, math
 from pathlib import Path
 import numpy as np
-from verifier import verify, load_npz
+from faceseal.verifier import verify, load_npz
 
 
 def flip(diff):

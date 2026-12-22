@@ -4,8 +4,8 @@ from pathlib import Path
 import argparse, json
 import torch
 from PIL import Image
-from images import SDVAEMultiscaleExtractor, publish, inspect_image
-from native import load_native
+from faceseal.images import SDVAEMultiscaleExtractor, publish, inspect_image
+from faceseal.native import load_native
 from torchvision.transforms.functional import to_tensor, to_pil_image
 
 CONFIG = {

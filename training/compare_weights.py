@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 import numpy as np
-from verifier import WEIGHTS, load_npz
+from faceseal.verifier import WEIGHTS, load_npz
 
 p = argparse.ArgumentParser()
 p.add_argument("folder", type=Path)

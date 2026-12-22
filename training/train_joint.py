@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
 from collections import defaultdict
-from verifier import np, calc, score, run, book, load_npz, labs
+from faceseal.verifier import np, calc, score, run, book, load_npz, labs
 
 
 def exact(a, b):

@@ -213,7 +213,7 @@ class Native:
     spatial = False
 
     def __init__(self, assets, device):
-        from portrait import load
+        from faceseal.portrait import load
 
         self.vae, self.wm = load(assets, device)
         self.device = device
@@ -230,15 +230,15 @@ class Native:
         )
 
     def features(self, image):
-        from images import raw_features
-        from verifier import project_raw, WEIGHTS
+        from faceseal.images import raw_features
+        from faceseal.verifier import project_raw, WEIGHTS
 
         raw = raw_features(self.tensor(image), self.vae)
         return project_raw(raw, WEIGHTS)[0], raw
 
     def publish(self, image, profile):
-        from verifier import release
-        from images import publish
+        from faceseal.verifier import release
+        from faceseal.images import publish
 
         bits = release(self.features(image)[0][None], profile)[0]
         y = publish(self.tensor(image), self.vae, self.wm, profile)
@@ -266,7 +266,7 @@ if __name__ == "__main__":
     torch.set_num_threads(4)
     with torch.inference_mode():
         if a.adapter:
-            from benchmark import Spatial
+            from evaluation.benchmark import Spatial
 
             backend = Spatial(importlib.import_module(a.adapter).create(a.device))
         else:

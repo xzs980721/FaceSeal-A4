@@ -11,7 +11,7 @@ if __name__ == "__main__":
         help="Also fetch and verify third-party checkpoints in the temporary directory",
     )
     a = p.parse_args()
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         venv.create(work / "env", with_pip=True)
@@ -28,9 +28,9 @@ if __name__ == "__main__":
         run("-m", "pip", "check")
         run("-m", "unittest", "-v")
         if a.fetch_assets:
-            run("setup_assets.py", "--assets", str(work / "assets"))
+            run("-m", "tools.setup_assets", "--assets", str(work / "assets"))
             run(
                 "-c",
-                "from portrait import load,Path; import sys; load(Path(sys.argv[1]),'cpu')",
+                "from faceseal.portrait import load,Path; import sys; load(Path(sys.argv[1]),'cpu')",
                 str(work / "assets"),
             )

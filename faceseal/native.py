@@ -77,7 +77,7 @@ def load_native(source, checkpoint, cfg):
     card_path = source / "videoseal/cards/videoseal_1.0.yaml"
     if digest(card_path) != cfg["model_card_sha256"]:
         raise RuntimeError("official model card SHA differs")
-    manifest = json.loads((Path(__file__).with_name("upstream.json")).read_text())
+    manifest = json.loads((Path(__file__).resolve().parents[1] / "tools" / "upstream.json").read_text())
     for name, expected in manifest.items():
         if digest(source / name) != expected:
             raise RuntimeError("official source drift: " + name)

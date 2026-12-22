@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from verifier import release, verify
+from faceseal.verifier import release, verify
 
 
 class Checks(unittest.TestCase):

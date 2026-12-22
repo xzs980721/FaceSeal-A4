@@ -262,7 +262,7 @@ class Spatial:
 
 
 def readout(fit, cal, test, kind, steps=800, epochs=25, seed=20261210):
-    from ablate import cutoff
+    from evaluation.ablate import cutoff
 
     torch.set_num_threads(4)
     groups = [fit["target"].any(1), fit["clean"], fit["benign"]]
@@ -309,7 +309,7 @@ def readout(fit, cal, test, kind, steps=800, epochs=25, seed=20261210):
 if __name__ == "__main__":
     import argparse
     from pathlib import Path
-    from ablate import split, save
+    from evaluation.ablate import split, save
 
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
