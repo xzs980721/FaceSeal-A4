@@ -1,0 +1,10 @@
+-r requirements.txt
+torch==2.6.0
+torchvision==0.21.0
+diffusers==0.30.3
+huggingface-hub>=0.25,<1
+safetensors
+timm==0.9.16
+einops==0.8.0
+PyYAML
+Pillow

@@ -8,3 +8,9 @@ __pycache__/
 *.png
 *.pth
 *.safetensors
+assets/
+data/
+runs/
+*.npy
+*.jpeg
+*.webp
