@@ -10,6 +10,24 @@ FaceSeal checks whether each proposed region adds evidence after accounting for 
 
 The **240-bit reference** stores 20 four-bit coordinates per region. At verification, CELL measures how far a coordinate has crossed its stored interval. The decoder also checks confidence and, for checksum-bearing releases, CRC-16. An unreliable reference leads to abstention. [Optional reference alignment](faceseal/alignment.py) selects among four precomputed spatial candidates. It is off for the comparison below.
 
+## What FaceSeal A4 changes
+
+FaceSeal reuses the same carrier, reference bits, CELL residuals, primary head and Co-Edit proposal head. A4 changes how the verifier accepts additions and when it can recover an image alarm.
+
+1. **Joint evidence** tests whether the signed residual pattern fits the proposed set of changes.
+2. **Conditional evidence** tests whether a proposed region adds evidence after accounting for the other regions. For example, it helps distinguish a separate nose edit from movement around the nose when the mouth changes.
+3. **Weak-addition filtering** removes proposals with both weak conditional evidence and a small proposal margin when the primary image alarm has a single region.
+4. **Image alarm recovery** allows a surviving set of at least two supported regions to trigger an alarm when joint evidence is positive and every region has positive conditional support from another member.
+
+## Paper
+
+**Towards Trustworthy Portrait Sharing: Proactive Watermarking for Self-Contained Facial Appearance Verification**
+
+- [Paper PDFs and supplementary material](paper/FaceSeal_PDF.zip)
+- [Complete LaTeX sources](paper/FaceSeal_sources.zip)
+
+This local submission snapshot includes the English main paper (6 pages), English supplement (4 pages) and Chinese reading versions.
+
 ## Quick start
 
 Run from the repository root using Python 3.11. The CPU example uses the bundled decision weights and synthetic descriptors. It flips one checksum bit in the fourth packet. No external checkpoints or face images are required.
@@ -59,32 +77,30 @@ Use **legacy240** for releases with zero padding. For rejected queries the image
 
 Across five seeds, FaceSeal improves multi-edit exact match by **2.25 percentage points** and target recall by **2.84 points**. On WAN direct edits, the rate of off-target alarms falls from **16.10% to 7.50%**. Image-level BA on the controlled benchmark is unchanged.
 
-| Measure (%) | O-Ref | FaceSeal | Δ (pp) | O-Ref mean | FaceSeal mean | Δ mean (pp) |
-|:---|---:|---:|---:|---:|---:|---:|
-| Image detection BA ↑ | 98.00 | 98.00 | +0.00 | 97.86 | 97.86 | +0.00 |
-| Single-edit BA4 ↑ | 97.02 | 97.82 | +0.80 | 96.53 | 97.33 | +0.80 |
-| Exact attribution · 284 edits ↑ | 96.83 | 97.89 | +1.06 | 96.27 | 97.32 | +1.06 |
-| Untouched FP · 288 ↓ | 5.56 | 5.56 | +0.00 | 5.35 | 5.35 | +0.00 |
-| Benign FP · 2,016 ↓ | 2.38 | 2.38 | +0.00 | 2.65 | 2.64 | -0.01 |
-| Single · 561 ↑ | 95.90 | 96.26 | +0.36 | 95.65 | 96.01 | +0.36 |
-| Dual · 561 ↑ | 87.17 | 88.24 | +1.07 | 86.02 | 87.70 | +1.68 |
-| Triple · 187 ↑ | 80.21 | 80.75 | +0.53 | 77.22 | 81.18 | +3.96 |
-| Multi · 748 ↑ | 85.43 | 86.36 | +0.94 | 83.82 | 86.07 | +2.25 |
-| Target recall · 1,683 ↑ | 91.38 | 92.57 | +1.19 | 89.58 | 92.42 | +2.84 |
-| Extra regions · 748 ↓ | 1.87 | 1.60 | -0.27 | 2.03 | 1.82 | -0.21 |
-| CRC coverage · 748 ↑ | 90.78 | 90.78 | +0.00 | 90.78 | 90.78 | +0.00 |
-| End-to-end exact · 748 ↑ | 79.01 | 79.01 | +0.00 | 77.75 | 78.90 | +1.15 |
-| WAN exact · 200 ↑ | 64.50 | 73.50 | +9.00 | 63.00 | 71.90 | +8.90 |
-| WAN extra · 200 ↓ | 15.50 | 7.00 | -8.50 | 16.10 | 7.50 | -8.60 |
-| Geometric BA4 · 3 × 96 pairs ↑ | 51.65 | 63.28 | +11.63 | 51.93 | 63.99 | +12.07 |
+| Benchmark and metric | Summary | R0 | ORef-CoEdit | FaceSeal-A4 | External baselines |
+|:---|:---|---:|---:|---:|:---|
+| Controlled image detection BA ↑ | Main seed | 98.00% | 98.00% | 98.00% | — |
+| Controlled single-edit exact ↑ | Main seed | 278/284 | 275/284 | 278/284 | WAM matched 267/284 · WAM default 276/284 · OmniGuard 258/284 |
+| Controlled single-edit BA4 ↑ | Main seed | 97.82% | 97.02% | 97.82% | WAM matched 94.81% · WAM default 97.22% · OmniGuard 92.22% |
+| Controlled single-edit BA4 ↑ | Five-seed mean | 97.39% | 96.53% | 97.33% | — |
+| Untouched false alarms ↓ | Five-seed mean | 15.4/288 | 15.4/288 | 15.4/288 | — |
+| Benign false alarms ↓ | Five-seed mean | 53.2/2,016 | 53.4/2,016 | 53.2/2,016 | — |
+| WAN direct exact ↑ | Main seed | 154/200 | 129/200 | 147/200 | — |
+| WAN direct exact ↑ | Five-seed mean | 75.80% | 63.00% | 71.90% | — |
+| WAN direct BA4 ↑ | Five-seed mean | 81.28% | 71.24% | 78.18% | — |
+| WAN direct extra alarms ↓ | Five-seed mean | 3.20% | 16.10% | 7.50% | — |
+| Geometric BA4 ↑ | Five-seed mean | 74.11% | 51.93% | 63.99% | — |
+| Multi-edit exact ↑ | Main seed | 23.93% | 85.43% | 86.36% | WAM matched 2.27% · WAM default 17.65% · OmniGuard 38.50% |
+| Multi-edit exact ↑ | Five-seed mean | 24.28% | 83.82% | 86.07% | — |
+| Multi-edit target recall ↑ | Five-seed mean | 56.33% | 89.58% | 92.42% | — |
+| Multi-edit extra alarms ↓ | Five-seed mean | 0.99% | 2.03% | 1.82% | — |
 
-The first three numeric columns use seed **20261119**. Means cover seeds **20261119–20261123** on the same images. Δ is FaceSeal minus O-Ref, calculated before rounding. Lower is better for false positives and extra regions. These are descriptive comparisons.
+The main seed is **20261119**. Five-seed means use **20261119–20261123**. All attribution rows use blind predictions before abstention. BA4 averages strict eye, nose and mouth attribution and the benign clear rate. On the controlled benchmark, the primary image alarm yields the same image BA for all three variants.
 
-- **Controlled single edits** use 288 identities and 36 edit types. BA4 averages strict eye, nose and mouth attribution and the benign clear rate. Image detection BA uses a separate image alarm.
-- **Simultaneous edits** use 187 identities. Multi pools 561 dual and 187 triple edits. Exact match requires the entire target set. Recall counts individual targets. Extra counts images with any unrelated alarm. Coverage and end-to-end exact use CRC-bearing releases, with abstentions counted as errors for the latter.
-- **Direct edits and geometry** use 200 visually approved WAN edits and three geometric conditions (shift, rotation, crop). Geometry uses the default release strength without optional alignment.
-
-All other rows use pre-abstention blind predictions. O-Ref here means the **Co-Edit configuration** throughout. The primary-only row in the raw files is a separate ablation.
+- **WAN direct edits** cover 200 visually approved, unmasked edits across 32 types. The external baseline column is unfilled for WAN because the matched WAM and OmniGuard values shown come from the controlled or simultaneous-edit protocols. The historical 144-query image detection benchmark uses a separate protocol.
+- **Geometry** averages shift, rotation and crop over 96 pairs per condition with optional alignment disabled. On FaceSeal with optional RGA-4, the five-seed geometric BA4 is 76.16%.
+- **Simultaneous edits** pool 561 dual and 187 triple edits. Exact match requires the entire target set. Recall counts 1,683 targets. Extra alarms count queries with at least one unrelated region. External values use the existing spatial readouts.
+- **WAM matched** uses 44.06 dB release PSNR. Default WAM uses 37.64 dB and OmniGuard uses 48.49 dB on the controlled attribution comparison. Entries shown as em dashes have no matched external result in this table.
 
 [ORef-CoEdit results](https://github.com/xzs980721/ORef-CoEdit/blob/main/results/results.json) · [FaceSeal-A4 results](https://github.com/xzs980721/FaceSeal-A4/blob/main/results/results.json)
 
