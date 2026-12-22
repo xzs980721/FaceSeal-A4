@@ -136,7 +136,7 @@ BOXES = [
 
 
 @torch.inference_mode()
-def codes(x, vae):
+def raw_features(x, vae):
     if x.ndim != 4 or x.shape[1:] != (3, 256, 256):
         raise ValueError("aligned BCHW RGB256 required")
     crops = torch.cat(
@@ -158,9 +158,11 @@ def codes(x, vae):
         .astype(np.float16)
     )
     z = np.split(ms, 6)
-    return project_raw(
-        dict(eyes=np.concatenate(z[:4], axis=1), nose=z[4], mouth=z[5]), WEIGHTS
-    )
+    return dict(eyes=np.concatenate(z[:4], axis=1), nose=z[4], mouth=z[5])
+
+
+def codes(x, vae):
+    return project_raw(raw_features(x, vae), WEIGHTS)
 
 
 @torch.inference_mode()

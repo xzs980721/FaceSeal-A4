@@ -1,8 +1,8 @@
 # FaceSeal-A4
 
-Frozen inference for self-contained facial appearance verification on aligned 256 脳 256 RGB portraits.
+Frozen inference for self-contained facial appearance verification on aligned 256 × 256 RGB portraits.
 
-A4 uses signed CELL residuals, joint and conditional likelihoods, weak-addition filtering and image recovery. Optional geometric alignment is off and omitted from this release.
+A4 uses signed CELL residuals, joint and conditional likelihoods, weak-addition filtering and image recovery. Optional geometric alignment is off by default and available through alignment.py.
 
 ## CPU quick start
 
@@ -17,12 +17,12 @@ python verifier.py demo.npz decisions.npz --profile crc16 --seed 20261119
 
 The demo uses synthetic descriptors and simulated ideal logits for an interface check. Remove existing demo outputs before rerunning. For real queries provide an NPZ with two aligned arrays:
 
-* codes: finite N 脳 192 current descriptors in eyes, nose, mouth order, 64 values per region.
-* logits: finite N 脳 256 decoder outputs, excluding the watermark presence channel. Positive means one.
+* codes: finite N × 192 current descriptors in eyes, nose, mouth order, 64 values per region.
+* logits: finite N × 256 decoder outputs, excluding the watermark presence channel. Positive means one.
 
 Use **legacy240** for zero-padded releases and **crc16** for checksum releases. Set this from the known release format. The default seed is 20261119, with four more frozen seeds through 20261123.
 
-Output contains **regions** (N 脳 3 raw flags), **image** (N raw alarms) and **accepted** (N validity flags). Report abstention whenever accepted is false. Image and region thresholds differ. The checksum detects accidental errors and does not authenticate the publisher.
+Output contains **regions** (N × 3 raw flags), **image** (N raw alarms) and **accepted** (N validity flags). Report abstention whenever accepted is false. Image and region thresholds differ. The checksum detects accidental errors and does not authenticate the publisher.
 
 
 ## Image demo
@@ -45,3 +45,7 @@ Use an aligned 256 × 256 RGB portrait. The tool does not align faces automatica
 See [training and experiments](EXPERIMENTS.md) for FIT1505, calibration and paper metrics. The weights directory contains numeric parameters only. SHA256SUMS covers the release weights. Keep all local data under data/ and new models under runs/. Never commit portrait data.
 
 Local validation used one aligned portrait and cached descriptors from the original research splits. The public-facing code does not include restricted portraits, identity mappings, private feature caches or third-party checkpoints. Synthetic tests check functionality only.
+
+## Research tools
+
+See [cache construction, baseline adapters, ablations and statistics](WORKFLOWS.md). Run python -m unittest -v with the full dependencies for a small synthetic CPU training and evaluation check.
